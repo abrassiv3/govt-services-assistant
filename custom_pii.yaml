@@ -1,0 +1,22 @@
+recognizers:
+  - name: "Intro Name Recognizer"
+    supported_language: "en"
+    supported_entity: "PERSON"
+    patterns:
+      - name: "my_name_is"
+        regex: "(?i)(?<=my name is )([A-Z][a-z]+(?:\\s+[A-Z][a-z]+){0,2})"
+        score: 0.85
+      - name: "call_me"
+        regex: "(?i)(?<=call me )([A-Z][a-z]+)"
+        score: 0.80
+      - name: "i_am"
+        regex: "(?i)(?<=i am )([A-Z][a-z]+(?:\\s+[A-Z][a-z]+){0,2})"
+        score: 0.75
+
+  - name: "KRA PIN"
+    supported_language: "en"
+    supported_entity: "PIN"
+    patterns:
+    - name: "kra_pin"
+      regex: "\\b[AP]\\d{9}[A-Z]\\b"
+      score: 0.85
