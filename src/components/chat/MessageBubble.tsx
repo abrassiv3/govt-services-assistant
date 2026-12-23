@@ -41,7 +41,7 @@ export function MessageBubble({
         )}
       >
         {isUser ? (
-          <div className="bg-[#0B5D3B] text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm leading-relaxed shadow-sm">
+          <div className="bg-[#0B5D3B] text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm leading-relaxed ">
             <div className="whitespace-pre-wrap">{message.content}</div>
             {/* {message.maskedNotice && (
               <div className="mt-1.5 flex items-center gap-1 text-[10.5px] text-emerald-100/90">
@@ -52,7 +52,7 @@ export function MessageBubble({
           </div>
         ) : (
           <div className="space-y-2.5">
-            <div className="text-sm text-zinc-800 leading-relaxed whitespace-pre-wrap">
+            <div className="text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed whitespace-pre-wrap">
               {message.content}
             </div>
 
@@ -72,10 +72,10 @@ export function MessageBubble({
               />
             )}
 
-            <div className="flex items-center gap-3 pt-0.5 text-xs text-zinc-400">
+            <div className="flex items-center gap-3 pt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
               <button
                 onClick={() => onCopy(message.id, message.content)}
-                className="inline-flex items-center gap-1 hover:text-zinc-700 transition-colors"
+                className="inline-flex items-center gap-1 hover:text-zinc-700 dark:text-zinc-300 transition-colors"
               >
                 {isCopied ? <CheckIcon /> : <CopyIcon />}
                 <span>{isCopied ? "Copied" : "Copy"}</span>

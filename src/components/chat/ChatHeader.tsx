@@ -26,11 +26,11 @@ export function ChatHeader({
   // onTogglePiiProtection,
 }: ChatHeaderProps) {
   return (
-    <header className="h-14 border-b border-zinc-100 flex items-center justify-between px-3 sm:px-5 shrink-0 bg-white/90 backdrop-blur-sm">
+    <header className="h-14 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between px-3 sm:px-5 shrink-0 /90 backdrop-blur-sm">
       <div className="flex items-center gap-2.5">
         <button
           onClick={onToggleSidebar}
-          className="p-2 rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 transition-colors"
+          className="p-2 rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-white transition-colors"
           aria-label="Toggle sidebar"
         >
           <SidebarIcon />
@@ -38,7 +38,7 @@ export function ChatHeader({
         <div className="flex items-center gap-2">
           {!sidebarOpen && <KenyaEmblem className="w-6 h-6" />}
           <span className={cn(
-        fontMap?.["Cal Sans"]?.className,"text-md text-zinc-900")}>
+        fontMap?.["Cal Sans"]?.className,"text-md text-zinc-900 dark:text-white")}>
             Kenya Government Services Assistant
           </span>
           <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-[#006633] border border-emerald-200/70">
@@ -49,7 +49,7 @@ export function ChatHeader({
 
       <div className="flex items-center gap-2">
         {/* Language Switch */}
-        <div className="flex items-center rounded-lg border border-zinc-200 p-0.5 bg-zinc-50 text-xs font-medium">
+        <div className="flex items-center rounded-lg border border-zinc-200 dark:border-zinc-700 p-0.5 bg-zinc-50 text-xs font-medium">
           {(["en", "sw"] as const).map((lang) => (
             <button
               key={lang}
@@ -57,8 +57,8 @@ export function ChatHeader({
               className={cn(
                 "px-2 py-1 rounded-md transition-colors uppercase",
                 language === lang
-                  ? "bg-white text-zinc-900 shadow-sm"
-                  : "text-zinc-500 hover:text-zinc-800"
+                  ? " text-zinc-900 dark:text-white "
+                  : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-200"
               )}
             >
               {lang}
@@ -73,7 +73,7 @@ export function ChatHeader({
             "hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors",
             piiProtection
               ? "bg-emerald-50/80 border-emerald-200 text-[#006633]"
-              : "bg-zinc-50 border-zinc-200 text-zinc-500 hover:text-zinc-800"
+              : "bg-zinc-50 border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-zinc-800 dark:text-zinc-200"
           )}
           title="Masks National IDs, phone numbers, and names via Presidio before calling the LLM"
         >

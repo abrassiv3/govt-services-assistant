@@ -21,7 +21,7 @@ import { MessageList } from "@/components/chat/MessageList";
 import { ChatComposer } from "@/components/chat/ChatComposer";
 
 export default function GovernmentServicesAssistantPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeId, setActiveId] = useState<string>("new");
   const [messages, setMessages] = useState<Message[]>([]);
@@ -169,7 +169,7 @@ export default function GovernmentServicesAssistantPage() {
   return (
     <div
       className={cn(
-        fontMap?.["Inter"]?.className, "flex flex-col h-screen w-full bg-white text-zinc-900 overflow-hidden"
+        fontMap?.["Inter"]?.className, "flex flex-col h-screen w-full overflow-hidden"
       )}
     >
       {/* Subtle Kenya Flag Tricolor Accent Strip */}
@@ -195,7 +195,7 @@ export default function GovernmentServicesAssistantPage() {
           onDeleteConversation={deleteConversation}
         />
 
-        <main className="flex-1 flex flex-col min-w-0 bg-white">
+        <main className="flex-1 flex flex-col min-w-0">
           <ChatHeader
             sidebarOpen={sidebarOpen}
             onToggleSidebar={() => setSidebarOpen((prev) => !prev)}

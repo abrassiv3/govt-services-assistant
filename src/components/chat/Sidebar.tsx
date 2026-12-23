@@ -16,6 +16,7 @@ import {
   SidebarIcon,
   TrashIcon,
 } from "@/components/icons/Icons";
+import { fontMap } from "@/lib/fonts";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -54,7 +55,7 @@ export function Sidebar({
 
       <aside
         className={cn(
-          "fixed md:static inset-y-0 left-0 z-30 flex flex-col bg-[#F5F7F5] border-r border-zinc-200/80 transition-all duration-200 overflow-hidden shrink-0",
+          "fixed md:static inset-y-0 left-0 z-30 flex flex-col bg-[#F5F7F5] dark:bg-[#0A080A] border-r border-zinc-200/80 dark:border-zinc-700/80 transition-all duration-200 overflow-hidden shrink-0",
           isOpen ? "translate-x-0 w-72" : "-translate-x-full w-0 md:w-0"
         )}
       >
@@ -64,17 +65,17 @@ export function Sidebar({
             <div className="flex items-center gap-2.5">
               <KenyaEmblem className="w-8 h-8 shrink-0" />
               <div className="leading-tight">
-                <div className="font-semibold text-sm text-zinc-900 tracking-tight">
+                <div className={cn(fontMap?.["Cal Sans"]?.className, "text-md font-bold text-zinc-900 dark:text-zinc-100 tracking-tight")}>
                   Huduma AI
                 </div>
-                <div className="text-[11px] text-zinc-500">
+                {/* <div className="text-[11px] text-zinc-500">
                   Kenya Public Services Assistant
-                </div>
+                </div> */}
               </div>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-200/70 hover:text-zinc-800 md:hidden"
+              className="p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-200/70 hover:text-zinc-800 dark:text-zinc-200 md:hidden"
               aria-label="Close sidebar"
             >
               <SidebarIcon />
@@ -84,7 +85,7 @@ export function Sidebar({
           {/* New Chat Button */}
           <button
             onClick={onNewChat}
-            className="flex items-center gap-2 w-full px-3 py-2.5 rounded-xl bg-[#006633] hover:bg-[#005229] text-white text-sm font-medium transition-colors shadow-sm mb-4"
+            className="flex items-center gap-2 w-full px-3 py-2.5 rounded-xl bg-[#006633] hover:bg-[#005229] text-white text-sm font-medium transition-colors  mb-4"
           >
             <PlusIcon />
             <span>{language === "sw" ? "Mazungumzo Mapya" : "New Chat"}</span>
@@ -92,7 +93,7 @@ export function Sidebar({
 
           {/* Agency Filter Pills */}
           <div className="mb-4">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 px-2 mb-2">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 px-2 mb-2">
               {language === "sw" ? "Mashirika ya Serikali" : "Filter by Agency"}
             </div>
             <div className="flex flex-wrap gap-1.5 px-1">
@@ -104,7 +105,7 @@ export function Sidebar({
                     "px-2.5 py-1 rounded-full text-xs font-medium border transition-colors",
                     selectedAgency === code
                       ? "bg-[#0B5D3B]/10 border-[#006633]/40 text-[#005229]"
-                      : "bg-white border-zinc-200 text-zinc-600 hover:bg-zinc-100"
+                      : " border-zinc-200 dark:border-zinc-700 text-zinc-600 hover:bg-zinc-100"
                   )}
                 >
                   {code === "ALL" ? "All" : code}
@@ -115,7 +116,7 @@ export function Sidebar({
 
           {/* Recent Conversations */}
           {/* <div className="flex-1 overflow-y-auto -mx-1 px-1">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 px-2 mb-1.5">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 px-2 mb-1.5">
               {language === "sw" ? "Historia" : "Recent Inquiries"}
             </div>
             <div className="space-y-0.5">
@@ -126,8 +127,8 @@ export function Sidebar({
                   className={cn(
                     "group flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-sm cursor-pointer transition-colors",
                     activeId === conv.id
-                      ? "bg-zinc-200/80 text-zinc-900 font-medium"
-                      : "text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-900"
+                      ? "bg-zinc-200/80 text-zinc-900 dark:text-white font-medium"
+                      : "text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-900 dark:text-white"
                   )}
                 >
                   <div className="flex items-center gap-2 min-w-0">
@@ -148,26 +149,25 @@ export function Sidebar({
           </div> */}
 
           {/* Sidebar Footer — Quick Official Portals & Paybills */}
-          <div className="mt-3 pt-3 border-t border-zinc-200/80 text-[11px] text-zinc-500 space-y-2">
-            <div className="bg-white rounded-xl p-2.5 border border-zinc-200/80 space-y-1">
-              <div className="font-semibold text-zinc-700 flex items-center justify-between">
+          <div className="mt-3 pt-3 border-t border-zinc-200/80 dark:border-zinc-700/80 text-[11px] text-zinc-500 space-y-2">
+            <div className=" rounded-xl p-2.5 border border-zinc-200/80 dark:border-zinc-700/80 space-y-1">
+              <div className="font-semibold text-zinc-700 dark:text-zinc-300 flex items-center justify-between">
                 <span>Official M-PESA Paybills</span>
-                <span className="w-2 h-2 rounded-full bg-[#006633]" />
               </div>
               {OFFICIAL_PAYBILLS.map((item) => (
                 <div key={item.value} className="flex justify-between">
                   <span>{item.label}</span>
-                  <span className="font-mono font-medium text-zinc-800">
+                  <span className="font-mono font-medium text-zinc-800 dark:text-zinc-200">
                     {item.value}
                   </span>
                 </div>
               ))}
-              <div className="flex justify-between pt-0.5 border-t border-zinc-100">
+              {/* <div className="flex justify-between pt-0.5 border-t border-zinc-100 dark:border-zinc-800">
                 <span>Huduma Support</span>
-                <span className="font-mono text-zinc-700">{HUDUMA_SUPPORT_PHONE}</span>
-              </div>
+                <span className="font-mono text-zinc-700 dark:text-zinc-300">{HUDUMA_SUPPORT_PHONE}</span>
+              </div> */}
             </div>
-            <div className="px-1 text-[10.5px] leading-relaxed text-zinc-400">
+            <div className="px-1 text-[10.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
               Grounded RAG Prototype • Always confirm fees &amp; requirements on{" "}
               <a
                 href={ECITIZEN_PORTAL_URL}
