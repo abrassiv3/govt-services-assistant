@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { KenyaEmblem } from "@/components/icons/Icons";
 
 export const metadata: Metadata = {
   title: "Huduma AI",

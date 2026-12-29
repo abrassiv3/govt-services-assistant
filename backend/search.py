@@ -5,13 +5,11 @@ from sentence_transformers import SentenceTransformer
 DSN = "postgresql://postgres:postgres@localhost:5433/rag_db"
 model = SentenceTransformer("nomic-ai/nomic-embed-text-v1.5")
 
-def hybrid_search(question: str, agency: str = "ALL", top_k: int = 5, rrf_k: int = 60):
+def hybrid_search(question: str, top_k: int = 5, rrf_k: int = 60):
     query_vec = model.encode(
         f"search_query: {question}",
         normalize_embeddings=True,
     )
-    agency_filter = None if agency == "ALL" else agency
-
     sql = """
     WITH semantic AS (
         SELECT
@@ -19,7 +17,6 @@ def hybrid_search(question: str, agency: str = "ALL", top_k: int = 5, rrf_k: int
             (embedding <=> %(vec)s) AS distance,
             ROW_NUMBER() OVER (ORDER BY embedding <=> %(vec)s) AS rank
         FROM document_chunks
-        WHERE (%(agency)s::text IS NULL OR agency = %(agency)s)
         ORDER BY embedding <=> %(vec)s
         LIMIT 20
     ),
@@ -30,7 +27,6 @@ def hybrid_search(question: str, agency: str = "ALL", top_k: int = 5, rrf_k: int
             ROW_NUMBER() OVER (ORDER BY pdb.score(id) DESC) AS rank
         FROM document_chunks
         WHERE content ||| %(q)s
-          AND (%(agency)s::text IS NULL OR agency = %(agency)s)
         ORDER BY pdb.score(id) DESC
         LIMIT 20
     ),
@@ -66,7 +62,7 @@ def hybrid_search(question: str, agency: str = "ALL", top_k: int = 5, rrf_k: int
                 {
                     "vec": query_vec,
                     "q": question,
-                    "agency": agency_filter,
+                    # "agency": agency_filter,
                     "rrf_k": rrf_k,
                     "top_k": top_k,
                 },
@@ -75,6 +71,6 @@ def hybrid_search(question: str, agency: str = "ALL", top_k: int = 5, rrf_k: int
             return [dict(zip(cols, row)) for row in cur.fetchall()]
 
 if __name__ == "__main__":
-    results = hybrid_search("How do I get a CR12 on eCitizen?", agency="ALL")
+    results = hybrid_search("How do I get a CR12 on eCitizen?")
     for r in results:
         print(f"[{r['rrf_score']:.4f}] {r['filename']} #{r['chunk']} | dist={r['distance']} | bm25={r['bm25_score']}")

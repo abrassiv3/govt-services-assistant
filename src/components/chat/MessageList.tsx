@@ -49,7 +49,7 @@ export function MessageList({
             <span className="w-2 h-2 rounded-full bg-[#006633] animate-bounce [animation-delay:-0.3s]" />
             <span className="w-2 h-2 rounded-full bg-[#BB0000] animate-bounce [animation-delay:-0.15s]" />
             <span className="w-2 h-2 rounded-full bg-[#111827] animate-bounce" />
-            <span className="ml-2 text-xs">Searching knowledge base…</span>
+            {/* <span className="ml-2 text-xs">Searching knowledge base…</span> */}
           </div>
         </div>
       )}

@@ -6,23 +6,9 @@ DSN = "postgresql://postgres:postgres@localhost:5433/rag_db"
 
 # Add trust_remote_code=True if running sentence-transformers < 5.3.0
 model = SentenceTransformer("nomic-ai/nomic-embed-text-v1.5")
-
-docs = [
-    {
-        "agency": "KRA",
-        "filename": "kra_itax_guide.txt",
-        "chunk_index": 0,
-        "url": "https://itax.kra.go.ke",
-        "content": "Log in to iTax, open Certificates, and apply for a Tax Compliance Certificate (TCC). Valid for 12 months at no fee when compliant.",
-    },
-    {
-        "agency": "BRS",
-        "filename": "brs_business_guide.txt",
-        "chunk_index": 0,
-        "url": "https://accounts.ecitizen.go.ke/en/agencies",
-        "content": "Request CR12 extracts and register companies (Cap 486) through the Business Registration Service on eCitizen.",
-    },
-]
+import json
+with open("data/chunks.jsonl", encoding="utf-8") as f:
+    docs = [json.loads(line) for line in f if line.strip()]
 
 # Prefix every document chunk with "search_document: "
 embeddings = model.encode(

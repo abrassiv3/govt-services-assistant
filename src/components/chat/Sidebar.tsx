@@ -94,7 +94,7 @@ export function Sidebar({
           {/* Agency Filter Pills */}
           <div className="mb-4">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 px-2 mb-2">
-              {language === "sw" ? "Mashirika ya Serikali" : "Filter by Agency"}
+              {language === "sw" ? "Mashirika ya Serikali" : "Government Agency"}
             </div>
             <div className="flex flex-wrap gap-1.5 px-1">
               {AGENCY_FILTERS.map((code) => (

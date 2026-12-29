@@ -6,14 +6,14 @@ export function KenyaEmblem({ className = "w-7 h-7" }: IconProps) {
   return (
     <svg viewBox="0 0 36 36" fill="none" className={className} aria-hidden="true">
       <rect width="36" height="36" rx="9" fill="#0B5D3B" />
-      <rect x="0" y="29" width="36" height="7" rx="0" fill="#111827" opacity="0.22" />
+      {/* <rect x="0" y="29" width="36" height="7" rx="0" fill="#111827" opacity="0.22" /> */}
       <path
         d="M18 6C13.5 9.2 11 13.4 11 18C11 22.6 13.5 26.8 18 30C22.5 26.8 25 22.6 25 18C25 13.4 22.5 9.2 18 6Z"
-        fill="#991B1B"
+        // fill="#991B1B"
         stroke="#FFFFFF"
         strokeWidth="1.6"
       />
-      <path d="M18 7.5V28.5" stroke="#111827" strokeWidth="2.2" />
+      {/* <path d="M18 7.5V28.5" stroke="#111827" strokeWidth="2.2" /> */}
       <ellipse
         cx="18"
         cy="18"

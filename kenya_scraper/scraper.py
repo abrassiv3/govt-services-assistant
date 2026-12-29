@@ -38,7 +38,7 @@ class KenyaGovSpider(scrapy.Spider):
 
     custom_settings = {
         "ROBOTSTXT_OBEY": True,
-        "USER_AGENT": "KenyaCivicRAGBot/1.0 (+civic research; contact: you@example.com)",
+        "USER_AGENT": "KenyaCivicRAGBot/1.0 (+civic research;)",
         "DOWNLOAD_DELAY": 1.5,
         "RANDOMIZE_DOWNLOAD_DELAY": True,
         "CONCURRENT_REQUESTS_PER_DOMAIN": 2,
